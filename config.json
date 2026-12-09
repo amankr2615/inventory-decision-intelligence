@@ -1,0 +1,1164 @@
+{
+    "metadata": {
+        "project": "Retail Inventory Decision Intelligence",
+        "assignment": "The Shelf Is Empty. The System Disagrees.",
+        "author": "Aman Kumar",
+        "config_version": "1.0.0",
+        "currency": "USD",
+        "source_of_truth": "docs/assumptions_register.csv",
+        "inventory_data_type": "synthetic",
+        "historical_sales_source": "M5 Forecasting",
+        "config_hash": "6e3a3bc9659e5ce758262c3563751aeb9a8bfe88b0a901d0d123cd6ebdf8ccbc"
+    },
+    "paths": {
+        "sales": "data/sales_train_validation.csv",
+        "calendar": "data/calendar.csv",
+        "prices": "data/sell_prices.csv",
+        "processed_data": "data/processed",
+        "figures": "outputs/figures",
+        "models": "outputs/models",
+        "reports": "outputs/reports",
+        "plans": "outputs/plans",
+        "mlflow": "mlruns"
+    },
+    "parameters": {
+        "store_count": 1,
+        "sku_count": 1600,
+        "category_count": 10,
+        "history_length": 730,
+        "panel_size": 1168000,
+        "prediction_horizon_min": 1,
+        "prediction_horizon_max": 14,
+        "planning_horizon": 7,
+        "associate_count": 3,
+        "daily_labour_capacity": 240,
+        "count_duration_min": 0.8,
+        "count_duration_max": 3.5,
+        "aisle_setup_duration": 4,
+        "max_recount_interval": 90,
+        "source_store": "CA_1",
+        "source_start_day": 1184,
+        "source_end_day": 1913,
+        "source_sales_as_demand_proxy": true,
+        "synthetic_category_mapping": true,
+        "selling_price": "OBSERVED",
+        "random_seed": 42,
+        "burn_in_period": 90,
+        "initial_inventory_accuracy": 1.0,
+        "target_any_gap_prevalence": 0.65,
+        "perfect_count_measurement": true,
+        "legacy_abc_label_selection": true,
+        "hba_regime_shift_day": 400,
+        "receiving_regime_shift_day": 550,
+        "material_gap_unit_threshold": 3,
+        "material_gap_value_threshold": 10,
+        "materiality_operator": "OR",
+        "pre_count_target": true,
+        "no_additional_count_counterfactual": true,
+        "contribution_margin_fraction": 0.25,
+        "acquisition_cost_fraction": 0.75,
+        "positive_gap_lost_demand_probability": 0.5,
+        "negative_gap_excess_order_probability": 0.4,
+        "count_recovery_effectiveness": 0.7,
+        "conditional_lost_demand": 1.5,
+        "recoverable_disruption_duration": 7,
+        "replenishment_lead_time": 2,
+        "excess_units_prevented": 5,
+        "excess_inventory_exposure": 30,
+        "substitution_probability": 0.45,
+        "substitute_margin_recovery": 0.8,
+        "basket_abandonment_probability": 0.05,
+        "additional_basket_contribution": 4,
+        "customer_churn_probability": 0.005,
+        "future_contribution_loss_per_churn": 20,
+        "pick_failure_probability": 0.1,
+        "failed_pick_duration": 2,
+        "hourly_labour_cost": 18,
+        "annual_carrying_rate": 0.2,
+        "spoilage_probability": 0.05,
+        "markdown_probability": 0.1,
+        "markdown_loss_fraction": 0.2,
+        "unnecessary_count_penalty": 0.1,
+        "include_basket_abandonment": false,
+        "include_customer_churn": false,
+        "exclusive_spoilage_markdown": true,
+        "illustrative_mean_count_duration": 2.15,
+        "workload_imbalance_penalty": 0.05,
+        "schedule_change_penalty": 0.25,
+        "category_concentration_penalty": 0.1,
+        "commitment_horizon": 1,
+        "max_counts_per_sku_per_horizon": 1,
+        "compliance_as_hard_constraint": true,
+        "additive_sku_value": true,
+        "shared_aisle_setup": true,
+        "report_infeasible_schedule": true,
+        "confidence_level": 0.95,
+        "significance_level": 0.05,
+        "independent_poisson_null": true,
+        "propensity_positivity_required": true,
+        "conditional_exchangeability_required": true,
+        "forecast_quantile_low": 0.1,
+        "forecast_quantile_median": 0.5,
+        "forecast_quantile_high": 0.9,
+        "latent_truth_as_model_feature": false,
+        "matched_random_streams": true
+    },
+    "sensitivity": {
+        "store_count": {
+            "lower_bound": 1,
+            "upper_bound": 1,
+            "priority": "Fixed",
+            "unit": "stores"
+        },
+        "sku_count": {
+            "lower_bound": 1600,
+            "upper_bound": 1600,
+            "priority": "Fixed",
+            "unit": "SKUs"
+        },
+        "category_count": {
+            "lower_bound": 10,
+            "upper_bound": 10,
+            "priority": "Fixed",
+            "unit": "categories"
+        },
+        "history_length": {
+            "lower_bound": 730,
+            "upper_bound": 730,
+            "priority": "Fixed",
+            "unit": "days"
+        },
+        "panel_size": {
+            "lower_bound": 1168000,
+            "upper_bound": 1168000,
+            "priority": "Fixed",
+            "unit": "rows"
+        },
+        "prediction_horizon_min": {
+            "lower_bound": 1,
+            "upper_bound": 1,
+            "priority": "Fixed",
+            "unit": "days"
+        },
+        "prediction_horizon_max": {
+            "lower_bound": 14,
+            "upper_bound": 14,
+            "priority": "Fixed",
+            "unit": "days"
+        },
+        "planning_horizon": {
+            "lower_bound": 7,
+            "upper_bound": 7,
+            "priority": "Fixed",
+            "unit": "days"
+        },
+        "associate_count": {
+            "lower_bound": 3,
+            "upper_bound": 3,
+            "priority": "Fixed",
+            "unit": "associates"
+        },
+        "daily_labour_capacity": {
+            "lower_bound": 240,
+            "upper_bound": 240,
+            "priority": "Fixed",
+            "unit": "minutes"
+        },
+        "count_duration_min": {
+            "lower_bound": 0.8,
+            "upper_bound": 0.8,
+            "priority": "Fixed",
+            "unit": "minutes"
+        },
+        "count_duration_max": {
+            "lower_bound": 3.5,
+            "upper_bound": 3.5,
+            "priority": "Fixed",
+            "unit": "minutes"
+        },
+        "aisle_setup_duration": {
+            "lower_bound": 4,
+            "upper_bound": 4,
+            "priority": "Fixed",
+            "unit": "minutes"
+        },
+        "max_recount_interval": {
+            "lower_bound": 90,
+            "upper_bound": 90,
+            "priority": "Fixed",
+            "unit": "days"
+        },
+        "source_store": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "Medium",
+            "unit": "identifier"
+        },
+        "source_start_day": {
+            "lower_bound": 1184,
+            "upper_bound": 1184,
+            "priority": "Medium",
+            "unit": "M5 day index"
+        },
+        "source_end_day": {
+            "lower_bound": 1913,
+            "upper_bound": 1913,
+            "priority": "Medium",
+            "unit": "M5 day index"
+        },
+        "source_sales_as_demand_proxy": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "synthetic_category_mapping": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "selling_price": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "USD per unit"
+        },
+        "random_seed": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "integer"
+        },
+        "burn_in_period": {
+            "lower_bound": 30,
+            "upper_bound": 180,
+            "priority": "High",
+            "unit": "days"
+        },
+        "initial_inventory_accuracy": {
+            "lower_bound": 0.5,
+            "upper_bound": 1.0,
+            "priority": "Medium",
+            "unit": "fraction"
+        },
+        "target_any_gap_prevalence": {
+            "lower_bound": 0.6,
+            "upper_bound": 0.7,
+            "priority": "High",
+            "unit": "fraction"
+        },
+        "perfect_count_measurement": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "legacy_abc_label_selection": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "hba_regime_shift_day": {
+            "lower_bound": 400,
+            "upper_bound": 400,
+            "priority": "Fixed",
+            "unit": "simulation day"
+        },
+        "receiving_regime_shift_day": {
+            "lower_bound": 550,
+            "upper_bound": 550,
+            "priority": "Fixed",
+            "unit": "simulation day"
+        },
+        "material_gap_unit_threshold": {
+            "lower_bound": 1,
+            "upper_bound": 5,
+            "priority": "High",
+            "unit": "units"
+        },
+        "material_gap_value_threshold": {
+            "lower_bound": 5,
+            "upper_bound": 25,
+            "priority": "High",
+            "unit": "USD"
+        },
+        "materiality_operator": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "logical operator"
+        },
+        "pre_count_target": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "no_additional_count_counterfactual": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "contribution_margin_fraction": {
+            "lower_bound": 0.15,
+            "upper_bound": 0.4,
+            "priority": "High",
+            "unit": "fraction"
+        },
+        "acquisition_cost_fraction": {
+            "lower_bound": 0.6,
+            "upper_bound": 0.85,
+            "priority": "Medium",
+            "unit": "fraction"
+        },
+        "positive_gap_lost_demand_probability": {
+            "lower_bound": 0.2,
+            "upper_bound": 0.9,
+            "priority": "High",
+            "unit": "probability"
+        },
+        "negative_gap_excess_order_probability": {
+            "lower_bound": 0.1,
+            "upper_bound": 0.8,
+            "priority": "High",
+            "unit": "probability"
+        },
+        "count_recovery_effectiveness": {
+            "lower_bound": 0.3,
+            "upper_bound": 0.95,
+            "priority": "Primary",
+            "unit": "probability"
+        },
+        "conditional_lost_demand": {
+            "lower_bound": 0.25,
+            "upper_bound": 5.0,
+            "priority": "High",
+            "unit": "units per day"
+        },
+        "recoverable_disruption_duration": {
+            "lower_bound": 1,
+            "upper_bound": 14,
+            "priority": "High",
+            "unit": "days"
+        },
+        "replenishment_lead_time": {
+            "lower_bound": 1,
+            "upper_bound": 7,
+            "priority": "High",
+            "unit": "days"
+        },
+        "excess_units_prevented": {
+            "lower_bound": 1,
+            "upper_bound": 20,
+            "priority": "High",
+            "unit": "units"
+        },
+        "excess_inventory_exposure": {
+            "lower_bound": 7,
+            "upper_bound": 90,
+            "priority": "Medium",
+            "unit": "days"
+        },
+        "substitution_probability": {
+            "lower_bound": 0.1,
+            "upper_bound": 0.6,
+            "priority": "Primary",
+            "unit": "probability"
+        },
+        "substitute_margin_recovery": {
+            "lower_bound": 0.4,
+            "upper_bound": 1.0,
+            "priority": "High",
+            "unit": "fraction"
+        },
+        "basket_abandonment_probability": {
+            "lower_bound": 0.01,
+            "upper_bound": 0.15,
+            "priority": "Medium",
+            "unit": "probability"
+        },
+        "additional_basket_contribution": {
+            "lower_bound": 1,
+            "upper_bound": 10,
+            "priority": "Medium",
+            "unit": "USD"
+        },
+        "customer_churn_probability": {
+            "lower_bound": 0,
+            "upper_bound": 0.02,
+            "priority": "Medium",
+            "unit": "probability"
+        },
+        "future_contribution_loss_per_churn": {
+            "lower_bound": 5,
+            "upper_bound": 100,
+            "priority": "Medium",
+            "unit": "USD"
+        },
+        "pick_failure_probability": {
+            "lower_bound": 0.02,
+            "upper_bound": 0.3,
+            "priority": "Medium",
+            "unit": "probability"
+        },
+        "failed_pick_duration": {
+            "lower_bound": 1,
+            "upper_bound": 5,
+            "priority": "Medium",
+            "unit": "minutes"
+        },
+        "hourly_labour_cost": {
+            "lower_bound": 12,
+            "upper_bound": 30,
+            "priority": "Primary",
+            "unit": "USD per hour"
+        },
+        "annual_carrying_rate": {
+            "lower_bound": 0.1,
+            "upper_bound": 0.35,
+            "priority": "High",
+            "unit": "fraction per year"
+        },
+        "spoilage_probability": {
+            "lower_bound": 0.01,
+            "upper_bound": 0.2,
+            "priority": "High",
+            "unit": "probability"
+        },
+        "markdown_probability": {
+            "lower_bound": 0.02,
+            "upper_bound": 0.3,
+            "priority": "Medium",
+            "unit": "probability"
+        },
+        "markdown_loss_fraction": {
+            "lower_bound": 0.1,
+            "upper_bound": 0.5,
+            "priority": "Medium",
+            "unit": "fraction"
+        },
+        "unnecessary_count_penalty": {
+            "lower_bound": 0,
+            "upper_bound": 0.5,
+            "priority": "Medium",
+            "unit": "USD per count"
+        },
+        "include_basket_abandonment": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "Medium",
+            "unit": "boolean"
+        },
+        "include_customer_churn": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "Medium",
+            "unit": "boolean"
+        },
+        "exclusive_spoilage_markdown": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "illustrative_mean_count_duration": {
+            "lower_bound": 0.8,
+            "upper_bound": 3.5,
+            "priority": "Medium",
+            "unit": "minutes"
+        },
+        "workload_imbalance_penalty": {
+            "lower_bound": 0,
+            "upper_bound": 0.2,
+            "priority": "Medium",
+            "unit": "USD per minute"
+        },
+        "schedule_change_penalty": {
+            "lower_bound": 0,
+            "upper_bound": 1.0,
+            "priority": "Medium",
+            "unit": "USD per change"
+        },
+        "category_concentration_penalty": {
+            "lower_bound": 0,
+            "upper_bound": 0.5,
+            "priority": "Medium",
+            "unit": "USD per excess count"
+        },
+        "commitment_horizon": {
+            "lower_bound": 1,
+            "upper_bound": 1,
+            "priority": "Medium",
+            "unit": "days"
+        },
+        "max_counts_per_sku_per_horizon": {
+            "lower_bound": 1,
+            "upper_bound": 1,
+            "priority": "Medium",
+            "unit": "counts"
+        },
+        "compliance_as_hard_constraint": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "Fixed",
+            "unit": "boolean"
+        },
+        "additive_sku_value": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "shared_aisle_setup": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "Fixed",
+            "unit": "boolean"
+        },
+        "report_infeasible_schedule": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "Fixed",
+            "unit": "boolean"
+        },
+        "confidence_level": {
+            "lower_bound": 0.9,
+            "upper_bound": 0.99,
+            "priority": "Medium",
+            "unit": "fraction"
+        },
+        "significance_level": {
+            "lower_bound": 0.01,
+            "upper_bound": 0.1,
+            "priority": "Medium",
+            "unit": "probability"
+        },
+        "independent_poisson_null": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "propensity_positivity_required": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "conditional_exchangeability_required": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        },
+        "forecast_quantile_low": {
+            "lower_bound": 0.05,
+            "upper_bound": 0.2,
+            "priority": "Medium",
+            "unit": "quantile"
+        },
+        "forecast_quantile_median": {
+            "lower_bound": 0.5,
+            "upper_bound": 0.5,
+            "priority": "Fixed",
+            "unit": "quantile"
+        },
+        "forecast_quantile_high": {
+            "lower_bound": 0.8,
+            "upper_bound": 0.95,
+            "priority": "Medium",
+            "unit": "quantile"
+        },
+        "latent_truth_as_model_feature": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "Fixed",
+            "unit": "boolean"
+        },
+        "matched_random_streams": {
+            "lower_bound": null,
+            "upper_bound": null,
+            "priority": "High",
+            "unit": "boolean"
+        }
+    },
+    "provenance": {
+        "store_count": {
+            "parameter_id": "R001",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Scope verification"
+        },
+        "sku_count": {
+            "parameter_id": "R002",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Dataset assertion"
+        },
+        "category_count": {
+            "parameter_id": "R003",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Category assertion"
+        },
+        "history_length": {
+            "parameter_id": "R004",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Date range assertion"
+        },
+        "panel_size": {
+            "parameter_id": "R005",
+            "module": "00",
+            "classification": "R",
+            "source": "Derived from assignment",
+            "validation_method": "Row count assertion"
+        },
+        "prediction_horizon_min": {
+            "parameter_id": "R006",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Horizon validation"
+        },
+        "prediction_horizon_max": {
+            "parameter_id": "R007",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Horizon validation"
+        },
+        "planning_horizon": {
+            "parameter_id": "R008",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Schedule validation"
+        },
+        "associate_count": {
+            "parameter_id": "R009",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Workforce assertion"
+        },
+        "daily_labour_capacity": {
+            "parameter_id": "R010",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Capacity validation"
+        },
+        "count_duration_min": {
+            "parameter_id": "R011",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Duration assertion"
+        },
+        "count_duration_max": {
+            "parameter_id": "R012",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Duration assertion"
+        },
+        "aisle_setup_duration": {
+            "parameter_id": "R013",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Setup constraint test"
+        },
+        "max_recount_interval": {
+            "parameter_id": "R014",
+            "module": "00",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Compliance validation"
+        },
+        "source_store": {
+            "parameter_id": "D001",
+            "module": "01",
+            "classification": "S",
+            "source": "Selected M5 store",
+            "validation_method": "Cross-store robustness"
+        },
+        "source_start_day": {
+            "parameter_id": "D002",
+            "module": "01",
+            "classification": "S",
+            "source": "Selected historical window",
+            "validation_method": "Temporal robustness"
+        },
+        "source_end_day": {
+            "parameter_id": "D003",
+            "module": "01",
+            "classification": "S",
+            "source": "Selected historical window",
+            "validation_method": "Temporal robustness"
+        },
+        "source_sales_as_demand_proxy": {
+            "parameter_id": "D004",
+            "module": "01",
+            "classification": "S",
+            "source": "M5 observed sales limitation",
+            "validation_method": "Censoring scenario analysis"
+        },
+        "synthetic_category_mapping": {
+            "parameter_id": "D005",
+            "module": "01",
+            "classification": "S",
+            "source": "M5 category mismatch",
+            "validation_method": "Demand profile comparison"
+        },
+        "selling_price": {
+            "parameter_id": "D006",
+            "module": "01",
+            "classification": "V",
+            "source": "M5 sell_prices.csv",
+            "validation_method": "Price coverage validation"
+        },
+        "random_seed": {
+            "parameter_id": "D007",
+            "module": "01",
+            "classification": "S",
+            "source": "Reproducibility convention",
+            "validation_method": "Multi-seed experiments"
+        },
+        "burn_in_period": {
+            "parameter_id": "D008",
+            "module": "01",
+            "classification": "S",
+            "source": "Proposed simulation design",
+            "validation_method": "Convergence diagnostics"
+        },
+        "initial_inventory_accuracy": {
+            "parameter_id": "D009",
+            "module": "01",
+            "classification": "S",
+            "source": "Proposed initial condition",
+            "validation_method": "Burn-in robustness"
+        },
+        "target_any_gap_prevalence": {
+            "parameter_id": "D010",
+            "module": "01",
+            "classification": "U",
+            "source": "Calibration target pending literature verification",
+            "validation_method": "Simulation calibration"
+        },
+        "perfect_count_measurement": {
+            "parameter_id": "D011",
+            "module": "01",
+            "classification": "S",
+            "source": "Initial simulator simplification",
+            "validation_method": "Measurement error ablation"
+        },
+        "legacy_abc_label_selection": {
+            "parameter_id": "D012",
+            "module": "01",
+            "classification": "S",
+            "source": "Proposed historical counting policy",
+            "validation_method": "Selection bias diagnostics"
+        },
+        "hba_regime_shift_day": {
+            "parameter_id": "D013",
+            "module": "01",
+            "classification": "R",
+            "source": "Eizen scenario requirement",
+            "validation_method": "Regime shift assertion"
+        },
+        "receiving_regime_shift_day": {
+            "parameter_id": "D014",
+            "module": "01",
+            "classification": "R",
+            "source": "Eizen scenario requirement",
+            "validation_method": "Regime shift assertion"
+        },
+        "material_gap_unit_threshold": {
+            "parameter_id": "T001",
+            "module": "04",
+            "classification": "S",
+            "source": "Proposed materiality definition",
+            "validation_method": "Threshold sensitivity"
+        },
+        "material_gap_value_threshold": {
+            "parameter_id": "T002",
+            "module": "04",
+            "classification": "S",
+            "source": "Proposed materiality definition",
+            "validation_method": "Threshold sensitivity"
+        },
+        "materiality_operator": {
+            "parameter_id": "T003",
+            "module": "04",
+            "classification": "S",
+            "source": "Operational or financial materiality",
+            "validation_method": "AND versus OR comparison"
+        },
+        "pre_count_target": {
+            "parameter_id": "T004",
+            "module": "04",
+            "classification": "S",
+            "source": "Intervention-aware target design",
+            "validation_method": "Leakage audit"
+        },
+        "no_additional_count_counterfactual": {
+            "parameter_id": "T005",
+            "module": "04",
+            "classification": "S",
+            "source": "Proposed prediction estimand",
+            "validation_method": "Treatment-aware evaluation"
+        },
+        "contribution_margin_fraction": {
+            "parameter_id": "E001",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative retail economics",
+            "validation_method": "Margin sensitivity"
+        },
+        "acquisition_cost_fraction": {
+            "parameter_id": "E002",
+            "module": "05",
+            "classification": "S",
+            "source": "Complement of margin proxy",
+            "validation_method": "Joint margin sensitivity"
+        },
+        "positive_gap_lost_demand_probability": {
+            "parameter_id": "E003",
+            "module": "05",
+            "classification": "U",
+            "source": "Proposed scenario assumption",
+            "validation_method": "Counterfactual simulation"
+        },
+        "negative_gap_excess_order_probability": {
+            "parameter_id": "E004",
+            "module": "05",
+            "classification": "U",
+            "source": "Proposed scenario assumption",
+            "validation_method": "Replenishment simulation"
+        },
+        "count_recovery_effectiveness": {
+            "parameter_id": "E005",
+            "module": "05",
+            "classification": "U",
+            "source": "Proposed scenario assumption",
+            "validation_method": "Controlled intervention analysis"
+        },
+        "conditional_lost_demand": {
+            "parameter_id": "E006",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative numerical example",
+            "validation_method": "Demand model estimation"
+        },
+        "recoverable_disruption_duration": {
+            "parameter_id": "E007",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative numerical example",
+            "validation_method": "Policy simulation"
+        },
+        "replenishment_lead_time": {
+            "parameter_id": "E008",
+            "module": "05",
+            "classification": "U",
+            "source": "Proposed replenishment scenario",
+            "validation_method": "Lead time sensitivity"
+        },
+        "excess_units_prevented": {
+            "parameter_id": "E009",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative negative-gap example",
+            "validation_method": "Replenishment simulation"
+        },
+        "excess_inventory_exposure": {
+            "parameter_id": "E010",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative holding period",
+            "validation_method": "Inventory trajectory analysis"
+        },
+        "substitution_probability": {
+            "parameter_id": "E011",
+            "module": "05",
+            "classification": "S",
+            "source": "Gruen and Corsten (2007): historical combined substitution benchmark of 45%; transferred as a simulation assumption. Previous baseline of 30% retained for sensitivity analysis.",
+            "validation_method": "Customer response sensitivity"
+        },
+        "substitute_margin_recovery": {
+            "parameter_id": "E012",
+            "module": "05",
+            "classification": "U",
+            "source": "Proposed scenario assumption",
+            "validation_method": "Margin recovery sensitivity"
+        },
+        "basket_abandonment_probability": {
+            "parameter_id": "E013",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative extended scenario",
+            "validation_method": "Basket-level analysis"
+        },
+        "additional_basket_contribution": {
+            "parameter_id": "E014",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative extended scenario",
+            "validation_method": "Transaction analysis"
+        },
+        "customer_churn_probability": {
+            "parameter_id": "E015",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative extended scenario",
+            "validation_method": "Retention analysis"
+        },
+        "future_contribution_loss_per_churn": {
+            "parameter_id": "E016",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative extended scenario",
+            "validation_method": "Customer lifetime value analysis"
+        },
+        "pick_failure_probability": {
+            "parameter_id": "E017",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative fulfilment scenario",
+            "validation_method": "Fulfilment log analysis"
+        },
+        "failed_pick_duration": {
+            "parameter_id": "E018",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative fulfilment scenario",
+            "validation_method": "Time-motion analysis"
+        },
+        "hourly_labour_cost": {
+            "parameter_id": "E019",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative loaded wage",
+            "validation_method": "Labour cost sensitivity"
+        },
+        "annual_carrying_rate": {
+            "parameter_id": "E020",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative carrying cost",
+            "validation_method": "Finance validation"
+        },
+        "spoilage_probability": {
+            "parameter_id": "E021",
+            "module": "05",
+            "classification": "U",
+            "source": "Per exposure period assumption",
+            "validation_method": "Waste record analysis"
+        },
+        "markdown_probability": {
+            "parameter_id": "E022",
+            "module": "05",
+            "classification": "U",
+            "source": "Per exposure period assumption",
+            "validation_method": "Markdown analysis"
+        },
+        "markdown_loss_fraction": {
+            "parameter_id": "E023",
+            "module": "05",
+            "classification": "U",
+            "source": "Illustrative markdown scenario",
+            "validation_method": "Pricing analysis"
+        },
+        "unnecessary_count_penalty": {
+            "parameter_id": "E024",
+            "module": "05",
+            "classification": "S",
+            "source": "Additional disruption beyond labour",
+            "validation_method": "Penalty sensitivity"
+        },
+        "include_basket_abandonment": {
+            "parameter_id": "E025",
+            "module": "05",
+            "classification": "S",
+            "source": "Conservative primary objective",
+            "validation_method": "Extended value scenario"
+        },
+        "include_customer_churn": {
+            "parameter_id": "E026",
+            "module": "05",
+            "classification": "S",
+            "source": "Avoid unverified lifetime value claims",
+            "validation_method": "Extended value scenario"
+        },
+        "exclusive_spoilage_markdown": {
+            "parameter_id": "E027",
+            "module": "05",
+            "classification": "S",
+            "source": "Avoid terminal loss double counting",
+            "validation_method": "Economic consistency test"
+        },
+        "illustrative_mean_count_duration": {
+            "parameter_id": "O001",
+            "module": "06",
+            "classification": "S",
+            "source": "Midpoint of required duration range",
+            "validation_method": "Actual duration distribution"
+        },
+        "workload_imbalance_penalty": {
+            "parameter_id": "O002",
+            "module": "06",
+            "classification": "S",
+            "source": "Proposed operational preference",
+            "validation_method": "Solver sensitivity"
+        },
+        "schedule_change_penalty": {
+            "parameter_id": "O003",
+            "module": "06",
+            "classification": "S",
+            "source": "Proposed operational preference",
+            "validation_method": "Solver sensitivity"
+        },
+        "category_concentration_penalty": {
+            "parameter_id": "O004",
+            "module": "06",
+            "classification": "S",
+            "source": "Proposed operational preference",
+            "validation_method": "Solver sensitivity"
+        },
+        "commitment_horizon": {
+            "parameter_id": "O005",
+            "module": "06",
+            "classification": "S",
+            "source": "Rolling horizon policy",
+            "validation_method": "Policy comparison"
+        },
+        "max_counts_per_sku_per_horizon": {
+            "parameter_id": "O006",
+            "module": "06",
+            "classification": "S",
+            "source": "Initial scheduling restriction",
+            "validation_method": "Repeat-count scenario"
+        },
+        "compliance_as_hard_constraint": {
+            "parameter_id": "O007",
+            "module": "06",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Feasibility tests"
+        },
+        "additive_sku_value": {
+            "parameter_id": "O008",
+            "module": "06",
+            "classification": "S",
+            "source": "Initial optimisation approximation",
+            "validation_method": "Interaction ablation"
+        },
+        "shared_aisle_setup": {
+            "parameter_id": "O009",
+            "module": "06",
+            "classification": "R",
+            "source": "Eizen assignment",
+            "validation_method": "Setup accounting test"
+        },
+        "report_infeasible_schedule": {
+            "parameter_id": "O010",
+            "module": "06",
+            "classification": "S",
+            "source": "No silent constraint relaxation",
+            "validation_method": "Infeasibility tests"
+        },
+        "confidence_level": {
+            "parameter_id": "S001",
+            "module": "02",
+            "classification": "S",
+            "source": "Statistical reporting convention",
+            "validation_method": "Interval coverage"
+        },
+        "significance_level": {
+            "parameter_id": "S002",
+            "module": "02",
+            "classification": "S",
+            "source": "Statistical testing convention",
+            "validation_method": "False discovery analysis"
+        },
+        "independent_poisson_null": {
+            "parameter_id": "S003",
+            "module": "02",
+            "classification": "S",
+            "source": "Illustrative analytical null",
+            "validation_method": "Distribution goodness of fit"
+        },
+        "propensity_positivity_required": {
+            "parameter_id": "S004",
+            "module": "02",
+            "classification": "S",
+            "source": "Identification assumption",
+            "validation_method": "Overlap diagnostics"
+        },
+        "conditional_exchangeability_required": {
+            "parameter_id": "S005",
+            "module": "02",
+            "classification": "U",
+            "source": "Identification assumption",
+            "validation_method": "Unmeasured confounding sensitivity"
+        },
+        "forecast_quantile_low": {
+            "parameter_id": "S006",
+            "module": "03",
+            "classification": "S",
+            "source": "Proposed uncertainty interval",
+            "validation_method": "Empirical coverage"
+        },
+        "forecast_quantile_median": {
+            "parameter_id": "S007",
+            "module": "03",
+            "classification": "S",
+            "source": "Median forecast",
+            "validation_method": "Pinball loss"
+        },
+        "forecast_quantile_high": {
+            "parameter_id": "S008",
+            "module": "03",
+            "classification": "S",
+            "source": "Proposed uncertainty interval",
+            "validation_method": "Empirical coverage"
+        },
+        "latent_truth_as_model_feature": {
+            "parameter_id": "S009",
+            "module": "04",
+            "classification": "S",
+            "source": "Leakage prevention",
+            "validation_method": "Feature audit"
+        },
+        "matched_random_streams": {
+            "parameter_id": "S010",
+            "module": "04",
+            "classification": "S",
+            "source": "Controlled policy comparison",
+            "validation_method": "Reproducibility tests"
+        }
+    },
+    "experiment": {
+        "tracking_framework": "MLflow",
+        "experiment_name": "eizen_inventory_intelligence",
+        "additional_random_seeds": [
+            123,
+            2026
+        ],
+        "save_model_artifacts": true,
+        "save_figures": true,
+        "save_metrics": true,
+        "record_runtime": true,
+        "record_memory_usage": true,
+        "record_configuration_hash": true
+    }
+}

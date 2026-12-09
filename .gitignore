@@ -1,0 +1,89 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# macOS metadata
+.DS_Store
+
+# Local IDE settings
+.vscode/
+
+# Development backups
+backups/
+*_backup.*
+Eizen_review.zip
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Local MLflow storage
+mlruns/
+mlflow.db
+mlflow.db-*
+
+# Raw M5 datasets
+/data/*.csv
+
+# Large generated datasets
+/data/processed/*.parquet
+/data/processed/*.csv
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.log
+
+# Internal submission checklist
+REVIEW_BEFORE_SUBMISSION.md
+# Model development backups
+
+outputs/models/*_backup/
+
+
+
+# CatBoost temporary training logs
+
+catboost_info/
+
+
+
+# Generated HTML coverage reports
+
+outputs/reports/M00_coverage_final/
+
+outputs/reports/M00_coverage_report/
+
+
+
+# Local reproducibility environment
+
+.venv-review/
+
+
+
+# Internal submission checklist
+
+REVIEW_BEFORE_SUBMISSION.md
+
+# Separately packaged reviewer artifacts
+
+/data/processed/
+
+/outputs/
+
+/reviewer_artifacts.zip
+
+/docs/interview_module00.md

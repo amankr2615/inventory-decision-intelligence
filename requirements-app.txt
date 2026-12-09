@@ -1,0 +1,10 @@
+streamlit==1.68.0
+plotly==7.2.0
+graphviz==0.21
+protobuf==6.33.6
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.17.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
