@@ -93,3 +93,67 @@ Execute the corresponding analysis notebooks to generate supplemental figures an
 ## Documentation and evidence
 
 `PROBLEM.md` contains intended and implemented formulations; `data_dictionary.md` defines data contracts; `LIMITATIONS.md` records incomplete requirements; `AI_USAGE.md` discloses substantial AI assistance and requires final candidate confirmation. `docs/` contains derivations, literature, assumptions and module notes. Reports and saved notebook outputs are the primary experiment evidence. Do not interpret the annualized scenario as measured savings.
+
+
+## Reviewer Quick Start
+
+The source repository and generated artifacts
+are packaged separately.
+
+### Reviewer Artifact Bundle
+
+- Archive: reviewer_artifacts.zip
+- Files: 230
+- Compressed size: 133.29 MiB
+- Archive integrity: PASS
+
+Extract the bundle into the repository root,
+subject to applicable data-sharing permissions.
+
+    unzip reviewer_artifacts.zip
+
+### Lightweight Application Setup
+
+    python3.11 -m venv .venv-review
+    source .venv-review/bin/activate
+    python -m pip install -r requirements-app.txt
+    python -m pip check
+    python -m src.module08
+    python -m streamlit run app.py --server.address 127.0.0.1
+
+Model retraining and MLflow are not required
+when the generated artifacts are available.
+
+### Reproducibility Verification
+
+Validated on macOS, Apple Silicon, Python 3.11.9.
+
+| Validation | Result |
+|---|---|
+| Automated tests | 143 passed |
+| Dependency compatibility | PASS |
+| Independent reviewer environment | PASS |
+| Archive integrity | PASS |
+| Clean local Git checkout | PASS |
+| Module 08 integration | PASS |
+| Required artifacts | 9/9 |
+| Application sections | 9/9 |
+
+The clean-checkout test reused the independently
+validated reviewer environment.
+
+Full training reproducibility on another machine
+has not been independently verified.
+
+### Data Availability
+
+Raw M5 competition data is excluded from Git.
+
+Official dataset:
+https://www.kaggle.com/competitions/m5-forecasting-accuracy/data
+
+Generated artifacts are distributed separately,
+subject to applicable data-sharing permissions.
+
+Without the artifact bundle, reviewers must
+regenerate outputs using the documented pipeline.
